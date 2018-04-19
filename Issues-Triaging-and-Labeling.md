@@ -6,18 +6,18 @@ classified issue should have:
 1.  **Where Applicable**, *One label* categorizing its difficulty (exp/\*).
 1.  **Where Applicable**, *One label* estimating how long it might take (est/\*).
 1.  **When Applicable**, Associate the issue to a milestone, i.e. sprint.
-1.  **When associated to a milestone**, "One label" prioritizing how urgent the issue is. 
+1.  **When associated to a milestone**, "One label" prioritizing how urgent the issue is.
 
 ## Issue kind
 
-| **Kind **        | **Description**                                                                                                              |
+| **Kind**        | **Description**                                                                                                              |
 |------------------|------------------------------------------------------------------------------------------------------------------------------|
 | kind/bug         | Bugs are bugs. The cause may or may not be known at triage time so debugging should be accounted for in the time estimate. |
 | kind/enhancement | Enhancements are not bugs or new features but can drastically improve the usability or performance of a project component.       |
 | kind/feature     | Functionality or other elements that the project does not currently support. Features are new and shiny.                     |
 | kind/question    | Contains a user or contributor question requiring a response.                                                                |
 
-  
+
 ## Functional area
 
 | **Area**         |
@@ -59,10 +59,10 @@ to issues. These labels prevent duplicating effort.
 | status/in-progress      | Apply this label if an issue has been picked up by a developer and is in design discussion/development                                                                                                                                                                |
 | status/needs-attention  | Apply this label if an issue (or PR) needs more eyes.                                                                                                                                                                                                              |
 
-  
+
 ## Estimating issue
 
-To plan more accurately and manage expectations of other collaborators, you can apply estimation labels to issues. These labels will help other contributors understand how much work would they need to put into. The higher number, the more work involved. For complexity of the work, we will use exp/\* labels. 
+To plan more accurately and manage expectations of other collaborators, you can apply estimation labels to issues. These labels will help other contributors understand how much work would they need to put into. The higher number, the more work involved. For complexity of the work, we will use exp/\* labels.
 
 | **Estimation**             | **Description**                                                                                                                                                      |
 |----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -86,6 +86,6 @@ following labels to indicate their degree of priority (from more urgent to less 
 Although there could be multiple variations in issue transitions, here is a
 possible and the most common workflow. 
 
-![issue Workflow](https://github.com/emccode/pravega/blob/master/doc/img/Github%20Issue%20Workflow.png)
+![issue Workflow](https://github.com/pravega/pravega/blob/master/documentation/src/docs/img/Github%20Issue%20Workflow.png)
 
 Note: We would like to thank the communities of Docker and its associated projects for setting up a great set of contribution guidelines and acknowledge that our Issue Triaging guidelines build on theirs

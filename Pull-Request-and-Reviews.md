@@ -10,7 +10,7 @@ All submissions to the master are done through pull requests. If you'd like to m
 1. Submit a pull request.
 
 ## Merging a pull request
-After review and voting, a pull request should be merged. 
+After review and voting, a pull request should be merged.
 * The person performing the merge should different from the person submitting the pull request.
 * Changes should be squashed when merging to keep the history concise.
 
@@ -24,7 +24,7 @@ After review and voting, a pull request should be merged.
 
 ## Pull Request Workflow
 
-![PR Workflow](https://github.com/pravega/pravega/blob/master/docs/img/Github%20PR%20Workflow.png)
+![PR Workflow](https://github.com/pravega/pravega/blob/master/documentation/src/docs/img/Github%20PR%20Workflow.png)
 
 
 Note: We would like to thank the communities of Docker and its associated projects for setting up a great set of contribution guidelines and acknowledge that our Review process builds on theirs
