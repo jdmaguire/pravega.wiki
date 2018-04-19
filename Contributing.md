@@ -23,16 +23,16 @@
 
 [TODOs in the code](#todos)
 
-<a name="introduction"/>
+<a name="introduction"></a>
 
 # Introduction
-Pravega really encourages anyone to contribute and to make our system better. We ask contributors, however, to read this guide carefully and follow the established guidelines. We don't claim this is perfect, so these guidelines will change over time as we feel that it is not complete or appropriate. Suggestions on how to improve this guide for contributors are also welcome. 
+Pravega really encourages anyone to contribute and to make our system better. We ask contributors, however, to read this guide carefully and follow the established guidelines. We don't claim this is perfect, so these guidelines will change over time as we feel that it is not complete or appropriate. Suggestions on how to improve this guide for contributors are also welcome.
 
-<a name="issuesandprs"/>
+<a name="issuesandprs"></a>
 
 # Issues and Pull requests
 To produce a pull request against Pravega, follow these steps:
-- **Create an issue**: Create an issue and describe what you are trying to solve. It doesn't matter whether it is a new feature, a bug fix, or an improvement. **All pull requests need to be associated to an issue**. See more here: [Creating an issue](creatingissue)
+- **Create an issue**: Create an issue and describe what you are trying to solve. It doesn't matter whether it is a new feature, a bug fix, or an improvement. **All pull requests need to be associated to an issue**. See more here: [Creating an issue](#creatingissue)
 - **Issue branch**: Create a new branch on your clone of the repository. Typically, you need to branch off master, but there could be exceptions. To branch off `master`, use `git checkout master; git checkout -b <new-branch-name>`.
 - **Push the changes**: To be able to create a pull request, push the changes to origin: `git push --set-upstream origin <new-branch-name>`. I'm assuming that `origin` is your personal repo, _e.g._, `fpj/pravega.git`.
 - **Branch name**: Use the following pattern to create your new branch name: `issue-number-description`, _e.g._, `issue-1023-reformat-testutils`.
@@ -52,7 +52,7 @@ git push --force origin <pr-branch-name>
 
 The rebase might introduce conflicts, so you better do it frequently to avoid outrageous sessions of conflict resolving.
 
-<a name="creatingissue"/>
+<a name="creatingissue"></a>
 
 ## Creating an issue
 When creating an issue, there are two important parts: title and description. The title should be succinct, but give a good idea of what the issue is about. Try to add all important keywords to make it clear to the reader. For example, if the issue is about changing the log level of some messages in the segment store, then instead of saying "Log level" say "Change log level in the segment store". The suggested way includes both the goal where in the code we are supposed to do it.
@@ -66,7 +66,7 @@ For the description, there three parts:
 
 We next discuss how to create a pull request.
 
-<a name="creatingpr"/>
+<a name="creatingpr"></a>
 
 ## Creating a pull request
 
@@ -81,7 +81,7 @@ The description has four parts:
 - **What the code does**: Use this section to freely describe the changes in this PR. Make sure to give as much detail as possible to help a reviewer to do a better job understanding your changes.
 - **How to verify it**: For most of the PRs, the answer here will be trivial: the build must pass, system tests must pass, visual inspection, etc. This section becomes more important when the way to reproduce the issue the PR is resolving is non-trivial, like running some specific command or workload generator.
 
-<a name="dco"/>
+<a name="dco"></a>
 
 # Signing your commits
 We require that developers sign off their commits to certify that they have permission to contribute the code in a pull request. This way of certifying is commonly known as the [Developer Certificate of Origin (DCO)](https://developercertificate.org/). We encourage all contributors to read the DCO text before signing a commit and making contributions.
@@ -94,7 +94,7 @@ To make sure that pull requests have all commits signed off, we use the Probot D
 Use either `--signoff`or `-s` with the commit command. See this [document](https://probot.github.io/apps/dco/) for an example.
 
 Make sure you have your user name and e-mail set.
-The `--signoff | -s` option will use the configured user name and e-mail, so it is important to configure it before the first time you commit. Check the following references: 
+The `--signoff | -s` option will use the configured user name and e-mail, so it is important to configure it before the first time you commit. Check the following references:
 
 - Setting up your github user name [[reference](https://help.github.com/articles/setting-your-username-in-git/)]
 - Setting up your e-mail address [[reference](https://help.github.com/articles/setting-your-commit-email-address-in-git/)]
@@ -116,8 +116,8 @@ git rebase --signoff -i <after-this-commit>
 ```
 
 where `<after-this-commit>` corresponds to the last commit you want to maintain as is and follow the instructions [here](https://git-scm.com/docs/git-rebase#_interactive_mode).
-  
-<a name="codestyle"/>
+
+<a name="codestyle"></a>
 
 # Code Style
 The base for these is [Oracle Code Conventions](http://www.oracle.com/technetwork/java/codeconvtoc-136057.html) - a pretty verbose document, if you have time to read it.
@@ -131,7 +131,7 @@ Please refer to [our checkstyle rules](https://github.com/emccode/pravega/blob/m
     - Every comment ends with a period (it's a sentence).
     - Empty line required before a line of comment (except if precended by another comment line or the first line in a code block)
     - No 'author' JavaDoc tags.
-- **Code format** 
+- **Code format**
     - Empty line after the closing brace of each code block.
     - If a line needs to wrap around, place each parameter on its own line (i.e., if we have 3 params on a line, then 1, then 2, it looks really ugly)
     - Order class components like this:
@@ -149,8 +149,8 @@ Please refer to [our checkstyle rules](https://github.com/emccode/pravega/blob/m
 	- All guarded fields should be annotated by '@GuardedBy'.
 	- Use Lombok for equals()/hash() if possible.
 - **Class organization**
-    - No public nested classes. The only exception is data-only classes (no logic). 
-        - For example, if class Foo has class Bar that only has get() methods, this is OK. But if Bar has other complex logic baked in it, then Bar needs to be its top level class. 
+    - No public nested classes. The only exception is data-only classes (no logic).
+        - For example, if class Foo has class Bar that only has get() methods, this is OK. But if Bar has other complex logic baked in it, then Bar needs to be its top level class.
         - Public nested interfaces or enums are OK, as long as they are mainly used inside the hosting class (in method signatures) and not used extensively outside of the class.
     - Every class, constructor, method should have the minimum possible visibility. If only private is needed, then make it private. Otherwise package-private, protected, public.
         - If a method needs to be made visible for testing, use the '@VisibleForTesting' tag.
@@ -175,7 +175,7 @@ Please refer to [our checkstyle rules](https://github.com/emccode/pravega/blob/m
 - No fallthrough in switch statement. (IE: each case should end with break;)
 - No newlines between the keyword 'new' and name of the class being instantiated.
 
-<a name="javadoc"/>
+<a name="javadoc"></a>
 
 # Javadoc Guidelines
 The base for these is the [Oracle JavaDoc Conventions](http://www.oracle.com/technetwork/articles/java/index-137868.html). The items below supersede that document.
@@ -209,7 +209,7 @@ Refer to the scopes above for each type of Javadoc listed below. Please note tha
     - Javadoc required for Scopes 1-4 and recommended for Scope 5.
 
 Other miscellaneous things of importance:
-- In addition, any check imposed by checkstyle or the Javadoc Compiler that results in a warning or error should be fixed rather than suppressed. 
+- In addition, any check imposed by checkstyle or the Javadoc Compiler that results in a warning or error should be fixed rather than suppressed.
 - For Lombok auto-generated getters and setters (done via `@Data`, `@Getter` or `@Setter` annotations) the Javadoc should be set on the field itself. There is no need to add the `@return` or `@param` docs as they will be auto-generated.
 
 ## Example:
@@ -258,7 +258,7 @@ public class ItemProcessor<ItemT> implements AutoCloseable {
      * Queues the given item for processing.
      *
      * @param item    The item to process.
-     * @param timeout A timeout for the operation. The item will not be processed if the timeout elapsed prior to this 
+     * @param timeout A timeout for the operation. The item will not be processed if the timeout elapsed prior to this
      *                timeout expiring.
      * @return A CompletableFuture that, when completed, will indicate the item has been processed. If an exception occurred,
      * it will be completed with the causing exception. Notable exceptions:
@@ -271,7 +271,7 @@ public class ItemProcessor<ItemT> implements AutoCloseable {
 
     private void executeNextItem() {
     }
-    
+
     private class QueueItem{
         QueueItem(ItemT item, CompletableFuture<Void> result){
         }
@@ -280,34 +280,34 @@ public class ItemProcessor<ItemT> implements AutoCloseable {
     }
 }
 ```
-<a name="threading"/>
+<a name="threading"></a>
 
 # Threading
 **All top level and non-private classes should be thread safe.**
 
 This is accomplished as follows:
-* If a class can be made immutable; it should be. 
+* If a class can be made immutable; it should be.
     * This is the easiest way to ensure thread safety.
 * If a class has members that change; they should be protected by a lock.
-    * When this lock is held, calls to 'external' objects that are not 'wholly owned' by the class with the lock should not be performed. This generally implies, but does not strictly require that blocking operations not be performed while a lock is held. 
+    * When this lock is held, calls to 'external' objects that are not 'wholly owned' by the class with the lock should not be performed. This generally implies, but does not strictly require that blocking operations not be performed while a lock is held.
     * If a blocking operation is performed under lock, it should be very obvious and clear that it is absolutely necessary.
-* If there is a non-threadsafe class it should be annotated [@NotThreadSafe](https://github.com/misberner/jsr-305/blob/master/ri/src/main/java/javax/annotation/concurrent/NotThreadSafe.java) and the class that holds it is responsible for its synchronization. 
+* If there is a non-threadsafe class it should be annotated [@NotThreadSafe](https://github.com/misberner/jsr-305/blob/master/ri/src/main/java/javax/annotation/concurrent/NotThreadSafe.java) and the class that holds it is responsible for its synchronization.
     * This implies that any non-threadsafe class must have exactly one owner and should not be passed around.
 * When a member is protected by a lock it should be annotated with [@GuardedBy](https://github.com/misberner/jsr-305/blob/master/ri/src/main/java/javax/annotation/concurrent/GuardedBy.java) and the name of the lock object.
 * Prefer [Lombok's synchronized](https://projectlombok.org/features/Synchronized.html) to the Java synchronized keyword.
 * Classes passed into or returned from methods should not be used to circumvent ownership, lock ordering etc. IE: Passing a mutable map to a setter is not ok, even if the map itself is threadsafe as the caller could retain a copy of it and modify it later to the surprise of the class holding it.
-    * This is generally not a problem for "top level" classes being "wired together", but other mutable class being passed into or returned from a method should be viewed with suspicion, and avoided if possible. 
+    * This is generally not a problem for "top level" classes being "wired together", but other mutable class being passed into or returned from a method should be viewed with suspicion, and avoided if possible.
 
 
 Within the Pravega host there are some more specific rules:
 * Multiple operations can occur in parallel to each of the components of the system, even involving the same stream.
-* All modifications to stream data should have a strictly defined order. 
+* All modifications to stream data should have a strictly defined order.
     * Updates to the state for a stream should be atomic and involve no IO.
     * Each read should see data from one version. (IE: If events 1, 2, 3 are written it is unacceptable for 1 and 3 to be visible but not 2)
 * All IO proceeds in parallel and is performed by dedicated pools.
 * Callbacks should not perform blocking operations. They may update in-memory objects and queue blocking operations to be done later.
 
-<a name="logging"/>
+<a name="logging"></a>
 
 # Logging
 
@@ -321,7 +321,7 @@ To be consistent on what log levels mean what, use the following as a rough guid
 
 Full stack traces should be logged at Error levels, but never at info levels or below. They should be logged at Warn level only if it is likely to have anything interesting. (e.g., A connection drop would not).
 
-<a name="exceptions"/>
+<a name="exceptions"></a>
 
 # Exceptions
 ## Throwing exceptions
@@ -337,7 +337,7 @@ Full stack traces should be logged at Error levels, but never at info levels or 
         - It is desirable to aggregate some of these into their closest parent exception (i.e., IOException is good, but Throwable is not OK) if the list is longer than 4 , but you need to document them in the method's JavaDoc.
             - Ex1: if you have E1, E2, E3, E4 extend IOException, and method foo() throws all of them, it is OK for foo() to declare it throws IOException (provided its JavaDoc describes everything).
             - Ex2: If you have E1, E2, E3, E4 extend IOException, but method foo() throws only E1 and E2, then foo() must declare it throws E1 and E2.
-2. **API/3rd party exceptions** 
+2. **API/3rd party exceptions**
     - Applicability: in those modules/classes dealing directly with external (non-Pravega, non Java-library) components.
     - Rethrow external exceptions wrapped in your own exception so you still have a trace of the original, without forcing the caller to have a hard dependency on that external API. Not doing this would break encapsulation - your code's users would need to know how your code works and design around it.
         - A deviation from this rule is acceptable when the original is a type built into Java that makes sense. However, bear in mind that if you are working on an abstraction layer (such at Tier 1/2/Cache abstraction), then you may want to translate the actual implementation's exceptions into your own standard; otherwise every time you change the implementation you'll get a different set of exceptions, which may cause the calling code not to behave properly.
@@ -352,7 +352,7 @@ Full stack traces should be logged at Error levels, but never at info levels or 
         - Check whether the arguments are valid
             - Preconditions.checkNotNull for null arguments
             - Exceptions.checkNotNullOrEmpty for string arguments that cannot be null or empty
-            - Preconditions.checkArgument will generally satisfy the rest 
+            - Preconditions.checkArgument will generally satisfy the rest
         - Check out Preconditions and Exceptions for a whole list of checks that can be used.
 4. **Assertions**
     - Applicability:
@@ -360,7 +360,7 @@ Full stack traces should be logged at Error levels, but never at info levels or 
         - Non-trivial computations
     - Usage
         - Use assertions (assert <statement> : <string message>) to validate that your input/output/invariant is as expected
-    - Notes 
+    - Notes
         - Assertions are not enabled by default in Java. It is highly recommended you run your JVM with the "-ea" options to enable this locally.
             - If you want assertions that always fire, consider doing "if(<statement>) { throw new AssertionError(<string message>);}". This will always execute like regular Java code regardlessof whether "-ea" is passed or not.
         - If assertions are disabled, or if <statement> is false, the statement on the right (<string message>) is never evaluated, and it will have no consequences.
@@ -398,7 +398,7 @@ Full stack traces should be logged at Error levels, but never at info levels or 
         - The beauty of this is that all exceptions derived from this will have a common message format and are guaranteed to include the segment name. This makes debugging light years faster.
     - ContainerException: similar to StreamSegmentException.
 
-<a name="tests"/>
+<a name="tests"></a>
 
 # Test cases
 By default, all pull requests should include at least one test case. If it is a bug fix, then the test case should reproduce the issue it is fixing. If it is a new feature, then the test case(s) should cover all the new code and changes. Reviewers are expected to enforce this and request test cases from the contributor accordingly.
@@ -424,7 +424,7 @@ Although we prefer to set a timeout to each test case individually so that we ha
 The default value we suggest is 30s, but if you really think that your test is simple enough to always complete in less, then pick a smaller value. Note that jobs share resources in some build systems, so a conservative value is desirable.
 
 # Lombok
-Pravega uses [[lombok|https://projectlombok.org/]] to reduce boiler plate code. If you use an IDE you'll need to install a plugin to make the IDE understand it. See [[their instruction|https://projectlombok.org/download.html]] on how to do that. 
+Pravega uses [[lombok|https://projectlombok.org/]] to reduce boiler plate code. If you use an IDE you'll need to install a plugin to make the IDE understand it. See [[their instruction|https://projectlombok.org/download.html]] on how to do that.
 
 # Dependencies
 Our code makes extensive use of:
@@ -436,7 +436,7 @@ These libraries should be used whenever possible rather than adding more depende
 
 If an additional dependency is needed it should be scoped using a gradle target as narrowly as possible, so that other code does not accidently depend on it.
 
-<a name="todos"/>
+<a name="todos"></a>
 
 # TODOs in the code
 We don't like TODOs in the code. It is really best if you sort out all issues you can see with the changes before we check the changes in. However, if you exceptionally need to leave a TODO comment in the code, we ask you to:
@@ -444,4 +444,4 @@ We don't like TODOs in the code. It is really best if you sort out all issues yo
 1. Create an issue explaining the remaining work that needs to be done
 1. Reference the issue number in the comment
 
-E.g., // TODO: Writing to /dev/null sounds like a bad idea (Issue #666) 
+E.g., // TODO: Writing to /dev/null sounds like a bad idea (Issue #666)
